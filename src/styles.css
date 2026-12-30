@@ -70,7 +70,7 @@ button.entry:active .entry-arrow { transform:translateX(2px); }
 h1 { margin:0 0 14px; font-size:clamp(32px,6.7vw,44px); line-height:1.08; letter-spacing:-.045em; font-weight:580; }
 .standfirst { margin:28px 0 72px; font-size:18px; line-height:1.65; color:var(--grey); }
 .body p { margin:0 0 1.55em; font-size:17px; line-height:1.82; letter-spacing:-.008em; color:#1f1f1f; }
-.body .lead { font-size:16.2px; line-height:1.7; font-weight:400; color:var(--grey); letter-spacing:-.015em; font-stretch:94%; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; text-decoration-color:#b8b8b8; }
+.body .lead { font-size:16.2px; line-height:1.7; font-weight:400; color:var(--grey); letter-spacing:-.015em; font-stretch:94%; }
 .signoff { margin:96px 0 0; font-size:17px; line-height:1.7; color:var(--faint); }
 .signoff span { color:var(--ink); }
 .back-link.return { margin-top:72px; }
