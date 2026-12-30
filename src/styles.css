@@ -293,7 +293,7 @@ h1 { margin:0 0 14px; font-size:clamp(32px,6.7vw,44px); line-height:1.08; letter
   .heart-fill, .heart-outline { transition:none; }
 }
 
-/* Floating top/bottom navigation, bottom-left opposite the like
+/* Floating back-to-top navigation, bottom-left opposite the like
    button. Quiet ink circle on white, faint border and shadow. */
 .scroll-nav {
   position:fixed; left:max(14px, calc(50vw - 336px));

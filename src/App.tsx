@@ -215,18 +215,15 @@ function TiltedPortrait() {
   );
 }
 
-/* Quiet floating navigation: near the top it offers a jump to the
-   bottom (comments on the article); once scrolled down it offers
-   back to top. Sits bottom-left, opposite the like button. */
-function ScrollNav({ bottomLabel, targetId }: { bottomLabel: string; targetId?: string }) {
-  const [atTop, setAtTop] = useState(true);
-  const [scrollable, setScrollable] = useState(false);
+/* Quiet floating navigation, bottom-up only: hidden at the top so
+   nothing jumps straight to the bottom; once scrolled down it
+   offers back to top. Sits bottom-left, opposite the like button. */
+function ScrollNav() {
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollable(max > window.innerHeight * 0.35);
-      setAtTop(window.scrollY < Math.max(240, window.innerHeight * 0.35));
+      setVisible(window.scrollY > Math.max(400, window.innerHeight));
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -241,27 +238,21 @@ function ScrollNav({ bottomLabel, targetId }: { bottomLabel: string; targetId?: 
     const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       ? 'auto'
       : 'smooth';
-    if (!atTop) {
-      window.scrollTo({ top: 0, behavior });
-      return;
-    }
-    const target = targetId ? document.getElementById(targetId) : null;
-    if (target) target.scrollIntoView({ behavior, block: 'start' });
-    else window.scrollTo({ top: document.documentElement.scrollHeight, behavior });
+    window.scrollTo({ top: 0, behavior });
   };
 
   return (
     <button
       type="button"
-      className={`scroll-nav${scrollable ? ' visible' : ''}`}
+      className={`scroll-nav${visible ? ' visible' : ''}`}
       onClick={go}
-      aria-label={atTop ? bottomLabel : 'Back to top'}
-      title={atTop ? bottomLabel : 'Back to top'}
-      tabIndex={scrollable ? 0 : -1}
-      aria-hidden={!scrollable}
+      aria-label="Back to top"
+      title="Back to top"
+      tabIndex={visible ? 0 : -1}
+      aria-hidden={!visible}
     >
       <svg
-        className={`scroll-nav-arrow${atTop ? '' : ' up'}`}
+        className="scroll-nav-arrow up"
         viewBox="0 0 24 24"
         width="18"
         height="18"
@@ -645,7 +636,7 @@ export default function App() {
           </button>
         </section>
       </main>
-      <ScrollNav bottomLabel="Go to bottom" />
+      <ScrollNav />
       </>
     );
   }
@@ -738,7 +729,7 @@ export default function App() {
         </div>
       </div>
 
-      <ScrollNav bottomLabel="Go to comments" targetId="comments" />
+      <ScrollNav />
     </>
   );
 }
