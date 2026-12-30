@@ -263,6 +263,13 @@ export default {
         return json({ error: 'server error' }, 500);
       }
     }
+    // Clean article URL: /article is a client-side view, so serve the
+    // app shell there (direct load / refresh). Everything else passes
+    // through to static assets untouched.
+    if (url.pathname === '/article' || url.pathname === '/article/') {
+      const shell = new URL('/', url);
+      return env.ASSETS.fetch(new Request(shell, request));
+    }
     return env.ASSETS.fetch(request);
   },
 };

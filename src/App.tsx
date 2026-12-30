@@ -291,7 +291,10 @@ function BackLink({ onClick, className = '' }: { onClick: () => void; className?
 }
 
 export default function App() {
-  const [view, setView] = useState<'index' | 'article'>(() => (window.location.hash === '#article' ? 'article' : 'index'));
+  const [view, setView] = useState<'index' | 'article'>(() => (
+    window.location.pathname === '/article' || window.location.pathname === '/article/'
+      || window.location.hash === '#article' ? 'article' : 'index'
+  ));
   const [state, setState] = useState<ApiState | null>(null);
   const [likeSaving, setLikeSaving] = useState(false);
   const [name, setName] = useState('');
@@ -365,34 +368,44 @@ export default function App() {
     return () => { tween.kill(); gsap.set(page, { clearProps: 'opacity,transform' }); };
   }, [view]);
 
-  /* Real history entries, so the phone back gesture/button returns
-     home from the article instead of leaving the site. Opening the
-     article pushes #article; going home steps back through that
-     entry when we created it, otherwise replaces the hash. */
+  /* Real history entries with a clean path, so the phone back
+     gesture/button returns home from the article instead of leaving
+     the site. Opening the article pushes /article; going home steps
+     back through that entry when we created it, otherwise (direct
+     load at /article) replaces the path with /. Legacy #article
+     links are normalised to /article on load. */
   const pushedArticleRef = useRef(false);
   const openArticle = useCallback(() => {
-    if (window.location.hash !== '#article') {
-      window.history.pushState({ ckView: 'article' }, '', '#article');
+    if (window.location.pathname !== '/article') {
+      window.history.pushState({ ckView: 'article' }, '', '/article');
       pushedArticleRef.current = true;
     }
     transitionTo('article');
   }, [transitionTo]);
   const goHome = useCallback(() => {
-    if (pushedArticleRef.current && window.location.hash === '#article') {
+    if (pushedArticleRef.current && window.location.pathname === '/article') {
       pushedArticleRef.current = false;
       window.history.back(); /* popstate below switches the view */
       return;
     }
-    if (window.location.hash === '#article') {
-      window.history.replaceState({ ckView: 'index' }, '', window.location.pathname + window.location.search);
+    if (window.location.pathname !== '/' || window.location.hash) {
+      window.history.replaceState({ ckView: 'index' }, '', '/');
     }
     transitionTo('index');
   }, [transitionTo]);
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    if (window.location.hash === '#article' || window.location.pathname === '/article/') {
+      window.history.replaceState({ ckView: 'article' }, '', '/article');
+    }
     const onPop = () => {
       pushedArticleRef.current = false;
-      transitionTo(window.location.hash === '#article' ? 'article' : 'index');
+      if (window.location.hash === '#article') {
+        window.history.replaceState({ ckView: 'article' }, '', '/article');
+        transitionTo('article');
+        return;
+      }
+      transitionTo(window.location.pathname === '/article' ? 'article' : 'index');
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
