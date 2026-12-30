@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "motion": "^12.23.12",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^7.1.2",
+    "vite": "^6.3.5"
+  },
+  "name": "creativekiri",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

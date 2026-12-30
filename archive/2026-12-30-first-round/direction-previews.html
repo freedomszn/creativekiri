@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creative Kiri — Three Design Directions</title>
+<style>body{margin:0;padding:24px 14px 48px;background:#ececea;--hatch-widget-bg:#ececea;--hatch-widget-surface:#fff;--hatch-widget-surface-muted:#f4f4f2;--hatch-widget-text:#111;--hatch-widget-muted:#666;--hatch-widget-border:#d8d8d2;--hatch-widget-accent:#e1251b;--hatch-widget-on-accent:#fff;--hatch-widget-focus:#e1251b;--hatch-widget-shadow:rgba(0,0,0,.12)}</style>
+</head><body><style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
+.ckp{box-sizing:border-box;width:100%;max-width:980px;margin:0 auto;font-family:Archivo,'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--hatch-widget-text)}
+.ckp *{box-sizing:border-box}
+.ckp button{font:inherit;cursor:pointer}
+.ckp-switch{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--hatch-widget-border);background:var(--hatch-widget-surface)}
+.ckp-switch button{appearance:none;border:0;border-right:1px solid var(--hatch-widget-border);background:transparent;color:var(--hatch-widget-muted);padding:12px 10px;text-align:left;transition:background .16s ease,color .16s ease}
+.ckp-switch button:last-child{border-right:0}
+.ckp-switch button small{display:block;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;margin-bottom:3px}
+.ckp-switch button strong{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.ckp-switch button[aria-selected="true"]{background:var(--hatch-widget-text);color:var(--hatch-widget-surface)}
+.ckp-switch button:focus-visible{outline:2px solid var(--hatch-widget-focus);outline-offset:-2px}
+.ckp-note{display:flex;justify-content:space-between;gap:16px;padding:10px 2px 12px;color:var(--hatch-widget-muted);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.ckp-stage{position:relative;overflow:hidden;border:1px solid var(--hatch-widget-border)}
+.ckp-dir{display:none;min-height:760px}
+.ckp-dir.active{display:block;animation:ckpIn .55s cubic-bezier(.2,0,0,1) both}
+@keyframes ckpIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ckp .mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.ckp .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,0,0,1),transform .7s cubic-bezier(.2,0,0,1)}
+.ckp .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.ckp *{animation:none!important;transition:none!important}.ckp .reveal{opacity:1;transform:none}}
+
+/* 01 THE INDEX */
+.d1{background:#f7f7f4;color:#111;position:relative;background-image:linear-gradient(to right,rgba(17,17,17,.055) 1px,transparent 1px);background-size:calc(100%/12) 100%}
+.d1-progress{position:absolute;left:0;top:0;width:3px;height:38%;background:#e1251b;z-index:3}
+.d1-inner{padding:26px clamp(20px,5vw,54px) 42px}
+.d1-top{display:flex;justify-content:space-between;gap:18px;border-top:2px solid #111;padding-top:10px}
+.d1-top b{font-size:13px;letter-spacing:-.02em}
+.d1-hero{margin:86px 0 78px clamp(0px,16vw,150px);max-width:680px}
+.d1-hero .mono{color:#e1251b;margin-bottom:18px}
+.d1-hero h1{margin:0;font-size:clamp(44px,8.2vw,86px);line-height:.92;letter-spacing:-.055em;font-weight:700}
+.d1-hero p{max-width:430px;margin:26px 0 0;font-size:16px;line-height:1.55;color:#444}
+.d1-sec{display:flex;justify-content:space-between;border-top:2px solid #111;padding-top:9px;margin-bottom:0}
+.d1-row{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:baseline;padding:20px 10px;border-bottom:1px solid #cfcfca;transition:background .16s ease,color .16s ease,padding .16s ease}
+.d1-row:hover{background:#111;color:#f7f7f4;padding-left:18px}
+.d1-row .no{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#e1251b}
+.d1-row h3{margin:0;font-size:clamp(22px,4vw,36px);letter-spacing:-.04em;line-height:1}
+.d1-row p{margin:7px 0 0;font-size:13px;line-height:1.45;opacity:.62;max-width:460px}
+.d1-row .yr{font-family:'IBM Plex Mono',monospace;font-size:11px}
+.d1-writing{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:54px;border-top:2px solid #111}
+.d1-writing article{padding:20px 22px 8px 0}
+.d1-writing article+article{border-left:1px solid #cfcfca;padding-left:22px}
+.d1-writing h3{font-size:24px;line-height:1.08;letter-spacing:-.035em;margin:12px 0 10px}
+.d1-writing p{font-size:13px;line-height:1.55;color:#555;margin:0}
+.d1-foot{display:flex;justify-content:space-between;margin-top:64px;border-top:1px solid #111;padding-top:10px}
+
+/* 02 THE GALLERY */
+.d2{background:#0a0a0a;color:#f2f0ea}
+.d2-inner{padding:26px clamp(20px,5vw,54px) 44px}
+.d2-top{display:flex;justify-content:space-between;border-bottom:1px solid #333;padding-bottom:12px}
+.d2-word{margin:54px 0 8px;font-size:clamp(52px,11vw,118px);line-height:.82;letter-spacing:-.065em;font-weight:800;text-transform:uppercase}
+.d2-word span{display:block;color:transparent;-webkit-text-stroke:1px #f2f0ea}
+.d2-state{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:34px 0 58px}
+.d2-state p{margin:0;font-size:17px;line-height:1.5;max-width:380px}
+.d2-state .mono{color:#999;text-align:right}
+.d2-plate{position:relative;overflow:hidden;background:#e1251b;min-height:300px;margin-bottom:14px}
+.d2-plate .art{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,0,0,1),filter .8s ease;filter:grayscale(.25)}
+.d2-plate:hover .art{transform:scale(1.035);filter:grayscale(0)}
+.d2-art1{background:linear-gradient(90deg,#111 0 58%,#e1251b 58% 100%)}
+.d2-art1:before{content:"ITAM";position:absolute;left:22px;bottom:8px;color:#f2f0ea;font-size:clamp(64px,13vw,142px);font-weight:800;letter-spacing:-.07em;line-height:.85}
+.d2-art1:after{content:"";position:absolute;right:9%;top:16%;width:118px;height:118px;border:1px solid #f2f0ea;border-radius:50%}
+.d2-caption{display:flex;justify-content:space-between;gap:16px;padding:9px 0 28px;color:#aaa}
+.d2-caption b{color:#f2f0ea;font-size:15px}
+.d2-duo{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}
+.d2-plate.small{min-height:250px;background:#f2f0ea}
+.d2-art2{background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 18px),#f2f0ea}
+.d2-art2:before{content:"VOICE";position:absolute;left:18px;top:18px;color:#111;font-size:clamp(42px,8vw,78px);font-weight:800;letter-spacing:-.06em}
+.d2-art3{background:#161616}
+.d2-art3:before{content:"02";position:absolute;right:12px;bottom:-18px;color:#e1251b;font-size:150px;font-weight:800;letter-spacing:-.08em;line-height:1}
+.d2-essay{margin-top:52px;border:1px solid #333;padding:26px;display:grid;grid-template-columns:120px 1fr;gap:24px}
+.d2-essay h3{margin:0;font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(30px,5vw,48px);line-height:1.02;letter-spacing:-.03em}
+.d2-essay p{color:#aaa;line-height:1.6;font-size:14px;max-width:520px}
+.d2-foot{display:flex;justify-content:space-between;margin-top:54px;color:#888}
+
+/* 03 THE CUT */
+.d3{background:#f3eadf;color:#141210;position:relative}
+.d3-cut{position:absolute;right:-70px;top:118px;width:300px;height:54px;background:#b22222;transform:rotate(-24deg);clip-path:polygon(0 22%,100% 0,88% 100%,8% 78%)}
+.d3-inner{position:relative;padding:28px clamp(20px,5vw,54px) 44px}
+.d3-top{display:flex;justify-content:space-between;border-bottom:1px solid #141210;padding-bottom:12px}
+.d3-word{margin:66px 0 0;font-size:clamp(58px,12vw,128px);line-height:.82;letter-spacing:-.065em;font-weight:800}
+.d3-word em{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.05em}
+.d3-state{display:grid;grid-template-columns:150px 1fr;gap:28px;margin:42px 0 58px;max-width:720px}
+.d3-state p{margin:0;font-size:18px;line-height:1.55}
+.d3-sheet{background:#fffdf8;border:1px solid #141210;box-shadow:7px 7px 0 #b22222;padding:22px;margin:0 8px 22px 0;display:grid;grid-template-columns:54px 1fr auto;gap:18px;align-items:start;transition:transform .18s ease,box-shadow .18s ease}
+.d3-sheet:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 #b22222}
+.d3-sheet .no{font-family:'IBM Plex Mono',monospace;color:#b22222;font-size:12px;padding-top:5px}
+.d3-sheet h3{margin:0;font-size:clamp(26px,5vw,42px);letter-spacing:-.045em;line-height:.98}
+.d3-sheet p{margin:9px 0 0;color:#5b554d;line-height:1.5;font-size:14px;max-width:480px}
+.d3-journal{margin-top:58px;border-top:2px solid #141210;padding-top:12px;display:grid;grid-template-columns:150px 1fr;gap:28px}
+.d3-journal h3{font-family:Newsreader,Georgia,serif;font-size:clamp(32px,6vw,56px);font-weight:400;line-height:1;letter-spacing:-.035em;margin:0 0 14px}
+.d3-journal p{line-height:1.65;color:#4d4740;max-width:560px}
+.d3-foot{display:flex;justify-content:space-between;margin-top:62px;border-top:1px solid #141210;padding-top:10px}
+@media(max-width:640px){
+ .ckp-dir{min-height:680px}.d1-hero{margin-left:0}.d1-writing{grid-template-columns:1fr}.d1-writing article+article{border-left:0;border-top:1px solid #cfcfca;padding-left:0}
+ .d2-state,.d2-duo,.d2-essay,.d3-state,.d3-journal{grid-template-columns:1fr}.d2-state .mono{text-align:left}.d3-cut{right:-150px}
+ .d1-row,.d3-sheet{grid-template-columns:38px 1fr}.d1-row .yr,.d3-sheet .yr{display:none}
+}
+</style>
+
+<div class="ckp" id="ckp">
+  <div class="ckp-switch" role="tablist" aria-label="Design directions">
+    <button type="button" role="tab" data-dir="1" aria-selected="true"><small>01 / SWISS INDEX</small><strong>The Index</strong></button>
+    <button type="button" role="tab" data-dir="2" aria-selected="false"><small>02 / DARK PLATES</small><strong>The Gallery</strong></button>
+    <button type="button" role="tab" data-dir="3" aria-selected="false"><small>03 / CUT PAPER</small><strong>The Cut</strong></button>
+  </div>
+  <div class="ckp-note"><span id="ckpNote">White paper / carbon ink / signal red</span><span>HTML + CSS + JS</span></div>
+
+  <div class="ckp-stage">
+    <!-- DIRECTION 1 -->
+    <section class="ckp-dir d1 active" data-panel="1" aria-label="Direction 1, The Index">
+      <div class="d1-progress"></div>
+      <div class="d1-inner">
+        <header class="d1-top"><b>Creative Kiri</b><span class="mono">Freedom Akpaeno / Uyo</span><span class="mono">Work&nbsp;&nbsp;Writing&nbsp;&nbsp;Contact</span></header>
+        <div class="d1-hero reveal in">
+          <div class="mono">Portfolio + journal / 2026</div>
+          <h1>I build systems for solvable problems.</h1>
+          <p>Code, automation and AI, arranged with intent. Selected work and writing, indexed plainly.</p>
+        </div>
+        <div class="d1-sec mono"><span>Selected work</span><span>01—03</span></div>
+        <div class="d1-row reveal"><span class="no">01</span><div><h3>Itam Market</h3><p>Know the next Itam market day, without guessing.</p></div><span class="yr">2026 ↗</span></div>
+        <div class="d1-row reveal"><span class="no">02</span><div><h3>Voice agents</h3><p>AI receptionists for businesses that live on the phone.</p></div><span class="yr">2026 ↗</span></div>
+        <div class="d1-row reveal"><span class="no">03</span><div><h3>Amela refill tracker</h3><p>A WhatsApp front door for repeat prescriptions.</p></div><span class="yr">Demo ↗</span></div>
+        <div class="d1-writing">
+          <article class="reveal"><span class="mono" style="color:#e1251b">Writing / 001</span><h3>Education should translate to something tangible</h3><p>What a university owes the families who place their faith and savings in it.</p></article>
+          <article class="reveal"><span class="mono" style="color:#e1251b">Writing / 002</span><h3>Notes on building in public</h3><p>Systems, bottlenecks and the discipline of shipping small.</p></article>
+        </div>
+        <footer class="d1-foot mono"><span>© 2026 Creative Kiri</span><span>akpaenofreedom@gmail.com</span></footer>
+      </div>
+    </section>
+
+    <!-- DIRECTION 2 -->
+    <section class="ckp-dir d2" data-panel="2" aria-label="Direction 2, The Gallery">
+      <div class="d2-inner">
+        <header class="d2-top mono"><span>Creative Kiri</span><span>Uyo, Nigeria</span><span>Work / Writing</span></header>
+        <h1 class="d2-word">Creative<span>Kiri</span></h1>
+        <div class="d2-state"><p>I build systems for solvable problems. Code, automation and AI, presented as plates in a dark room.</p><div class="mono">Portfolio + journal<br>Est. 2026</div></div>
+        <div class="d2-plate reveal"><div class="art d2-art1"></div></div>
+        <div class="d2-caption mono"><span><b>Itam Market</b>&nbsp;&nbsp;Product / Web</span><span>Plate 01 / 2026</span></div>
+        <div class="d2-duo">
+          <div><div class="d2-plate small reveal"><div class="art d2-art2"></div></div><div class="d2-caption mono"><span><b>Voice agents</b></span><span>Plate 02</span></div></div>
+          <div><div class="d2-plate small reveal"><div class="art d2-art3"></div></div><div class="d2-caption mono"><span><b>Amela</b></span><span>Demo</span></div></div>
+        </div>
+        <div class="d2-essay reveal"><div class="mono" style="color:#e1251b">Essay<br>001</div><div><h3>Education should translate to something tangible.</h3><p>What a university owes the families who place their faith and savings in it. Read in the journal.</p></div></div>
+        <footer class="d2-foot mono"><span>© 2026</span><span>Contact ↗</span></footer>
+      </div>
+    </section>
+
+    <!-- DIRECTION 3 -->
+    <section class="ckp-dir d3" data-panel="3" aria-label="Direction 3, The Cut">
+      <div class="d3-cut"></div>
+      <div class="d3-inner">
+        <header class="d3-top mono"><span>Creative Kiri</span><span>Freedom Akpaeno</span><span>Work / Journal</span></header>
+        <h1 class="d3-word">Creative<br><em>Kiri</em></h1>
+        <div class="d3-state"><div class="mono" style="color:#b22222">Cut paper<br>Swiss grid</div><p>I build systems for solvable problems. One red cut runs through the work, the writing and the page itself.</p></div>
+        <div class="d3-sheet reveal"><span class="no">01</span><div><h3>Itam Market</h3><p>Know the next Itam market day, without guessing.</p></div><span class="yr mono">2026 ↗</span></div>
+        <div class="d3-sheet reveal"><span class="no">02</span><div><h3>Voice agents</h3><p>AI receptionists for businesses that live on the phone.</p></div><span class="yr mono">2026 ↗</span></div>
+        <div class="d3-sheet reveal"><span class="no">03</span><div><h3>Amela refill tracker</h3><p>A WhatsApp front door for repeat prescriptions.</p></div><span class="yr mono">Demo ↗</span></div>
+        <div class="d3-journal reveal"><div class="mono" style="color:#b22222">Journal<br>001</div><div><h3>Education should translate to something tangible.</h3><p>What a university owes the families who place their faith and savings in it, and why output is the real judge.</p></div></div>
+        <footer class="d3-foot mono"><span>© 2026 Creative Kiri</span><span>Contact ↗</span></footer>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('ckp');
+  var notes={1:'White paper / carbon ink / signal red',2:'Near-black / off-white / one red plate',3:'Warm cream / black ink / kimono red'};
+  var state={direction:1};
+  function render(){
+    root.querySelectorAll('[data-dir]').forEach(function(b){b.setAttribute('aria-selected',String(Number(b.dataset.dir)===state.direction));});
+    root.querySelectorAll('[data-panel]').forEach(function(p){p.classList.toggle('active',Number(p.dataset.panel)===state.direction);});
+    document.getElementById('ckpNote').textContent=notes[state.direction];
+    requestAnimationFrame(observeReveals);
+  }
+  function setDirection(n){
+    state={direction:n};
+    if(window.hatchWidget&&window.hatchWidget.setState){window.hatchWidget.setState(state);}
+    render();
+  }
+  root.querySelectorAll('[data-dir]').forEach(function(b){b.addEventListener('click',function(){setDirection(Number(b.dataset.dir));});});
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12}):null;
+  function observeReveals(){
+    root.querySelectorAll('.ckp-dir.active .reveal:not(.in)').forEach(function(el){if(io){io.observe(el);}else{el.classList.add('in');}});
+  }
+  if(window.hatchWidget&&window.hatchWidget.getState){
+    Promise.resolve(window.hatchWidget.getState({direction:1})).then(function(s){if(s&&s.direction){state=s;}render();}).catch(render);
+    window.addEventListener('hatch-widget-state',function(e){if(e.detail&&e.detail.state&&e.detail.state.direction){state=e.detail.state;render();}});
+  }else{render();}
+})();
+</script>
+</body></html>
