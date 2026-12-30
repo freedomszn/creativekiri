@@ -656,7 +656,7 @@ export default function App() {
       <main className="letter article" ref={(el) => { articleRef.current = el; pageRef.current = el; }}>
         <div className="article-top"><BackLink onClick={goHome} /></div>
         <p className="meta">{articleDate}</p>
-        <h1><BlurText text={articleTitle} /></h1>
+        <h1><BlurText text={`${articleTitle}.`} /></h1>
         <div className="body">
           {blocks.map((block, i) =>
             block.type === 'h2' ? (
