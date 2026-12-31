@@ -354,6 +354,11 @@ export default function App() {
       .add(() => switchView(next, dir));
   }, [switchView]);
 
+  /* Tab title follows the view; homepage stays just "Creative Kiri". */
+  useEffect(() => {
+    document.title = view === 'article' ? `${articleTitle} — Creative Kiri` : 'Creative Kiri';
+  }, [view]);
+
   /* Entrance for the incoming page (also first load). */
   useEffect(() => {
     const page = pageRef.current;

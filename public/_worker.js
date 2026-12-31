@@ -264,10 +264,12 @@ export default {
       }
     }
     // Clean article URL: /article is a client-side view, so serve the
-    // app shell there (direct load / refresh). Everything else passes
-    // through to static assets untouched.
+    // prerendered article page there (direct load / refresh; full text
+    // and article meta in the HTML for crawlers). Everything else,
+    // including /robots.txt and /sitemap.xml, passes through to static
+    // assets untouched.
     if (url.pathname === '/article' || url.pathname === '/article/') {
-      const shell = new URL('/', url);
+      const shell = new URL('/article.html', url);
       return env.ASSETS.fetch(new Request(shell, request));
     }
     return env.ASSETS.fetch(request);
