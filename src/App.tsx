@@ -196,10 +196,10 @@ function TiltedPortrait() {
             <div className="border-glow" aria-hidden="true" />
             <div className="tilt-media">
               <img
-                src="/og-image.png"
+                src="/head-transparent.png"
                 alt="Black sharp-chinned head with cinematic eyes on cream"
-                width={1200}
-                height={630}
+                width={1024}
+                height={1024}
                 loading="eager"
                 decoding="async"
                 draggable={false}

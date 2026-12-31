@@ -320,3 +320,9 @@ h1 { margin:0 0 14px; font-size:clamp(32px,6.7vw,44px); line-height:1.08; letter
 @media (prefers-reduced-motion:reduce) {
   .back-link, .back-arrow { transition:none; }
 }
+
+/* Floating head: transparent, no card, no background. Just the head
+   looping on the page with the tilt. */
+.tilt-media { background:transparent; box-shadow:none; overflow:visible; }
+.tilt-media img { object-fit:contain; }
+.edge-feather, .tilt-glare, .border-glow, .border-ring, .tilt-shadow { display:none; }
