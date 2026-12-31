@@ -5,7 +5,10 @@
 // previews that do not run JavaScript. This script injects static,
 // styled markup into #root for both views and gives /article its own
 // head (title, description, canonical, Open Graph, JSON-LD) as
-// dist/article.html, which the worker serves at /article.
+// dist/_article-prerender.txt, which the worker serves at /article
+// with an HTML content type. (A dist/article.html file cannot be
+// fetched by the worker: Pages pretty-URL handling 308-redirects
+// /article.html to /article, which loops.)
 //
 // React's createRoot replaces the static markup on mount, so the live
 // app, transitions, like/comments/read tracking are unchanged. The
@@ -158,7 +161,7 @@ articleHtml = articleHtml.replace(
   '<div id="root"></div>',
   `<div id="root">${articleStatic}</div>`,
 );
-writeFileSync(join(dist, 'article.html'), articleHtml);
+writeFileSync(join(dist, '_article-prerender.txt'), articleHtml);
 
 console.log(
   `prerender: homepage + article (${blocks.length} blocks) written to dist/`,

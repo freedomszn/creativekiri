@@ -269,8 +269,16 @@ export default {
     // including /robots.txt and /sitemap.xml, passes through to static
     // assets untouched.
     if (url.pathname === '/article' || url.pathname === '/article/') {
-      const shell = new URL('/article.html', url);
-      return env.ASSETS.fetch(new Request(shell, request));
+      // Stored as .txt because Pages pretty-URL handling would
+      // 308-redirect an /article.html asset fetch back to /article.
+      const shell = new URL('/_article-prerender.txt', url);
+      const res = await env.ASSETS.fetch(new Request(shell, request));
+      const headers = new Headers(res.headers);
+      headers.set('content-type', 'text/html; charset=utf-8');
+      return new Response(res.body, { status: res.status, headers });
+    }
+    if (url.pathname === '/_article-prerender.txt') {
+      return new Response('not found', { status: 404 });
     }
     return env.ASSETS.fetch(request);
   },
